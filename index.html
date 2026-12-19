@@ -1,0 +1,1147 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#101820">
+    <meta name="description"
+        content="THE LINK UP GROUP - Umoja wetu, nguvu yetu.">
+
+    <title>THE LINK UP GROUP</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ANIMATED BACKGROUND -->
+    <div class="background-effects">
+        <span class="orb orb-blue"></span>
+        <span class="orb orb-green"></span>
+        <span class="orb orb-black"></span>
+    </div>
+
+    <!-- APP LOADER -->
+    <div id="appLoader" class="app-loader hidden">
+        <div class="loader-spinner"></div>
+        <p>THE LINK UP GROUP</p>
+    </div>
+
+    <!-- ================================= -->
+    <!-- LANGUAGE PAGE -->
+    <!-- ================================= -->
+
+    <main id="languagePage" class="page active">
+
+        <div class="welcome-container">
+
+            <div class="logo-container">
+                <img src="images/lug-logo.png"
+                     alt="LUG Logo"
+                     class="main-logo">
+            </div>
+
+            <h1 class="brand-name">
+                THE LINK <span>UP</span> GROUP
+            </h1>
+
+            <p class="language-heading"
+               data-i18n="chooseLanguage">
+                Choose your language / Chagua lugha yako
+            </p>
+
+            <div class="language-buttons">
+
+                <button class="language-btn"
+                    onclick="selectLanguage('sw')">
+                    🇹🇿 Kiswahili
+                </button>
+
+                <button class="language-btn"
+                    onclick="selectLanguage('en')">
+                    🇺🇸 English
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- ================================= -->
+    <!-- GET STARTED PAGE -->
+    <!-- ================================= -->
+
+    <section id="getStartedPage" class="page">
+
+        <div class="glass-card onboarding-card">
+
+            <img src="images/lug-logo.png"
+                 class="page-logo"
+                 alt="LUG Logo">
+
+            <h1 class="brand-name">
+                THE LINK <span>UP</span> GROUP
+            </h1>
+
+            <p class="intro-text" data-i18n="groupDescription">
+                THE LINK UP GROUP ni kikundi kilichoanzishwa
+                kuwaleta pamoja vijana wenye nia ya umoja,
+                mshikamano, kusaidiana na kushirikiana katika
+                shughuli za kijamii na kiuchumi.
+            </p>
+
+            <div class="about-section">
+
+                <h3 data-i18n="visionTitle">DIRA YETU</h3>
+
+                <p data-i18n="visionText">
+                    Kujenga jamii inayoweza kusimama pamoja
+                    katika furaha, huzuni na changamoto,
+                    huku ikihamasisha maendeleo na ustawi wa wanachama.
+                </p>
+
+            </div>
+
+            <div class="about-section">
+
+                <h3 data-i18n="missionTitle">DHAMIRA YETU</h3>
+
+                <p data-i18n="missionText">
+                    Kuimarisha umoja na mshikamano miongoni
+                    mwa wanachama bila ubaguzi.
+                </p>
+
+            </div>
+
+            <h3 class="slogan">
+                "UMOJA WETU, NGUVU YETU"
+            </h3>
+
+            <div class="button-row">
+
+                <button class="secondary-btn"
+                    onclick="goToPage('languagePage')"
+                    data-i18n="back">
+                    Back
+                </button>
+
+                <button class="primary-btn"
+                    onclick="goToPage('loginPage')"
+                    data-i18n="getStarted">
+                    Get Started
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================================= -->
+
+<!-- LOGIN PAGE -->
+<section id="loginPage" class="page">
+
+    <div class="glass-card auth-card">
+
+        <button class="back-button"
+            onclick="goToPage('getStartedPage')">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            <span data-i18n="back">Rudi</span>
+
+        </button>
+
+        <img src="images/lug-logo.png"
+             class="page-logo"
+             alt="LUG Logo">
+
+        <h2 data-i18n="loginTitle">Ingia kwenye akaunti</h2>
+
+        <p class="muted-text"
+           data-i18n="loginDescription">
+            Ingiza taarifa za akaunti yako.
+        </p>
+
+        <form id="loginForm">
+
+            <label data-i18n="memberNumber">
+                Namba ya mwanachama
+            </label>
+
+            <input type="text"
+                id="loginMemberID"
+                placeholder="LUG-000000-M000"
+                maxlength="15"
+                required>
+
+            <label data-i18n="password">Nenosiri</label>
+
+            <div class="password-wrapper">
+
+                <input type="password"
+                    id="loginPassword"
+                    placeholder="Ingiza nenosiri"
+                    data-i18n-placeholder="enterPassword"
+                    required>
+
+                <button type="button"
+                    class="password-toggle"
+                    onclick="togglePassword('loginPassword',this)">
+
+                    <i class="fa-solid fa-eye"></i>
+
+                </button>
+
+            </div>
+
+            <div class="login-options">
+
+                <label class="remember-label">
+
+                    <input type="checkbox" id="rememberMe">
+
+                    <span data-i18n="rememberMe">Nikumbuke</span>
+
+                </label>
+
+                <a href="javascript:void(0)"
+                   onclick="forgotPassword()"
+                   data-i18n="forgotPassword">
+
+                    Umesahau nenosiri?
+
+                </a>
+
+            </div>
+
+            <button type="submit"
+                class="primary-btn login-button"
+                data-i18n="login">
+
+                Ingia
+
+            </button>
+
+        </form>
+
+        <p class="register-link">
+
+            <span data-i18n="noAccount">Huna akaunti?</span>
+
+            <a href="javascript:void(0)"
+               onclick="goToPage('registrationPage')"
+               data-i18n="register">
+
+                Jisajili
+
+            </a>
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- REGISTRATION PAGE 1 -->
+<section id="registrationPage" class="page">
+
+    <div class="glass-card auth-card">
+
+        <button class="back-button"
+            onclick="goToPage('loginPage')">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            <span data-i18n="back">Rudi</span>
+
+        </button>
+
+        <h2 data-i18n="registrationTitle">
+            Usajili wa mwanachama mpya
+        </h2>
+
+        <form id="registrationForm">
+
+            <label data-i18n="fullName">Jina kamili</label>
+
+            <input type="text"
+                id="regFullName"
+                required>
+
+            <label data-i18n="dateOfBirth">
+                Tarehe ya kuzaliwa
+            </label>
+
+            <input type="date"
+                id="regDOB"
+                required>
+
+            <label data-i18n="gender">Jinsia</label>
+
+            <select id="regGender" required>
+
+                <option value="" data-i18n="chooseGender">
+                    Chagua jinsia
+                </option>
+
+                <option value="Male" data-i18n="male">
+                    Mwanaume
+                </option>
+
+                <option value="Female" data-i18n="female">
+                    Mwanamke
+                </option>
+
+            </select>
+
+            <label data-i18n="region">Mkoa</label>
+
+            <select id="regRegion" required>
+
+                <option value="" data-i18n="chooseRegion">
+                    Chagua mkoa
+                </option>
+
+            </select>
+
+            <label data-i18n="district">Wilaya</label>
+
+            <select id="regDistrict" required disabled>
+
+                <option value="" data-i18n="chooseDistrict">
+                    Chagua wilaya
+                </option>
+
+            </select>
+
+            <label data-i18n="ward">Kata</label>
+
+            <select id="regWard" required disabled>
+
+                <option value="" data-i18n="chooseWard">
+                    Chagua kata
+                </option>
+
+            </select>
+
+            <button type="submit" class="primary-btn">
+
+                <span data-i18n="next">Endelea</span>
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- REGISTRATION PAGE 2 - PHONE -->
+<section id="phonePage" class="page">
+
+    <div class="glass-card auth-card">
+
+        <button class="back-button"
+            onclick="goToPage('registrationPage')">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            <span data-i18n="back">Rudi</span>
+
+        </button>
+
+        <h2 data-i18n="phoneTitle">Namba ya simu</h2>
+
+        <p class="muted-text"
+           data-i18n="phoneDescription">
+
+            Ingiza namba yako ya simu ili kuendelea.
+
+        </p>
+
+        <form id="phoneForm">
+
+            <label data-i18n="phoneNumber">Namba ya simu</label>
+
+            <input type="tel"
+                id="regPhone"
+                placeholder="07XXXXXXXX"
+                required>
+
+            <button type="submit"
+                class="primary-btn"
+                data-i18n="getOTP">
+
+                Pata OTP
+
+            </button>
+
+        </form>
+        
+        <div id="recaptcha-container"></div>
+
+    </div>
+
+</section>
+
+
+<!-- OTP PAGE -->
+<section id="otpPage" class="page">
+
+    <div class="glass-card auth-card">
+
+        <button class="back-button"
+            onclick="goToPage('phonePage')">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            <span data-i18n="back">Rudi</span>
+
+        </button>
+
+        <h2 data-i18n="verifyOTP">Thibitisha OTP</h2>
+
+        <p class="muted-text"
+           data-i18n="otpDescription">
+
+            Ingiza namba sita za OTP.
+
+        </p>
+
+        <form id="otpForm">
+
+            <input type="text"
+                id="otpInput"
+                maxlength="6"
+                inputmode="numeric"
+                placeholder="000000"
+                required>
+
+            <button type="submit"
+                class="primary-btn"
+                data-i18n="verify">
+
+                Thibitisha
+
+            </button>
+
+        </form>
+
+        <p id="otpMessage"></p>
+
+    </div>
+
+</section>
+
+
+<!-- CREATE PASSWORD PAGE -->
+<section id="createPasswordPage" class="page">
+
+    <div class="glass-card auth-card">
+
+        <h2 data-i18n="createPassword">
+            Tengeneza nenosiri
+        </h2>
+
+        <form id="createPasswordForm">
+
+            <label data-i18n="password">Nenosiri</label>
+
+            <div class="password-wrapper">
+
+                <input type="password"
+                    id="newPassword"
+                    placeholder="Ingiza nenosiri"
+                    data-i18n-placeholder="enterPassword"
+                    required>
+
+                <button type="button"
+                    class="password-toggle"
+                    onclick="togglePassword('newPassword',this)">
+
+                    <i class="fa-solid fa-eye"></i>
+
+                </button>
+
+            </div>
+
+            <label data-i18n="confirmPassword">
+                Thibitisha nenosiri
+            </label>
+
+            <input type="password"
+                id="confirmPassword"
+                required>
+
+            <div class="constitution-box">
+
+                <h3 data-i18n="constitutionTitle">
+                    Katiba, sera na masharti
+                </h3>
+
+                <div class="constitution-content">
+
+                    <p data-i18n="constitutionDescription">
+                        Soma katiba, sera na masharti ya THE LINK UP GROUP kabla ya kuwasilisha ombi lako.
+                    </p>
+
+                    <p data-i18n="constitutionRule">
+                        Mwanachama anakubali kufuata misingi, kanuni na maamuzi halali ya kikundi.
+                    </p>
+
+                </div>
+
+                <label class="remember-label">
+
+                    <input type="checkbox"
+                        id="acceptConstitution"
+                        required>
+
+                    <span data-i18n="constitutionAccept">
+                        Nimeisoma na kukubali katiba, sera na masharti.
+                    </span>
+
+                </label>
+
+            </div>
+
+            <button type="submit"
+                class="primary-btn"
+                data-i18n="submitApplication">
+
+                Tuma ombi
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- GREETING ANIMATION -->
+<section id="greetingPage" class="page">
+
+    <div class="greeting-container">
+
+        <img src="images/lug-logo.png"
+            class="page-logo"
+            alt="LUG Logo">
+
+        <h1 id="greetingText" class="greeting-text"></h1>
+
+        <h2 id="greetingMessage"></h2>
+
+    </div>
+
+</section>
+
+    <!-- ================================= -->
+    <!-- MAIN APPLICATION -->
+    <!-- ================================= -->
+
+    <section id="appPage" class="page app-page">
+
+        <!-- FIXED HEADER -->
+
+        <header class="app-header glass-card">
+
+            <button class="menu-button"
+                onclick="toggleSideMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="header-title">
+                <h2>THE LINK <span>UP</span> GROUP</h2>
+                <p id="currentPageTitle" data-i18n="dashboardTitle">DASHBOARD</p>
+            </div>
+
+            <div class="header-actions">
+
+                <button onclick="toggleTheme()" data-i18n-title="changeTheme"
+                   title="Change theme">
+                    <i id="themeIcon"
+                       class="fa-solid fa-moon"></i>
+                </button>
+
+                <div id="headerProfile"
+                    class="header-profile"
+                  onclick="showTab('profileTab')">
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- SIDE MENU -->
+
+        <div id="sideMenuOverlay"
+            class="side-menu-overlay"
+            onclick="toggleSideMenu()">
+        </div>
+
+        <aside id="sideMenu" class="side-menu glass-card">
+
+            <div class="side-menu-heading">
+                <h3>THE LINK UP GROUP</h3>
+                <button onclick="toggleSideMenu()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="side-member-info">
+                <div id="sideMemberAvatar">IJ</div>
+                <h4 id="sideMemberName">Member Name</h4>
+                <p id="sideMemberID">LUG-000000-M000</p>
+            </div>
+
+            <nav class="side-navigation">
+
+                <button onclick="showTab('homeTab')">
+                 <i class="fa-solid fa-house"></i>
+                 <span data-i18n="home">Home</span>
+                </button>
+
+                <button onclick="showTab('eventsTab')">
+                 <i class="fa-solid fa-calendar-days"></i>
+                 <span data-i18n="events">Events</span>
+                </button>
+
+                <button onclick="showTab('transactionsTab')">
+                 <i class="fa-solid fa-money-bill-transfer"></i>
+                  <span data-i18n="transactions">Transactions</span>
+                </button>
+
+                <button onclick="showTab('attendanceTab')">
+                 <i class="fa-solid fa-clipboard-check"></i>
+                  <span data-i18n="attendance">Attendance</span>
+                </button>
+
+                <button onclick="showTab('profileTab')">
+                  <i class="fa-solid fa-user"></i>
+                  <span data-i18n="profile">Profile</span>
+                </button>
+
+                <button id="manageMenuButton"
+                   onclick="showTab('manageTab')"
+                   class="hidden">
+                  <i class="fa-solid fa-gears"></i>
+                  <span data-i18n="manage">Manage</span>
+                </button>
+
+            </nav>
+
+                 <button class="logout-button" onclick="logout()">
+                   <i class="fa-solid fa-right-from-bracket"></i>
+                   <span data-i18n="logout">Logout</span>
+                 </button>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+
+        <main class="app-content">
+
+            <!-- DASHBOARD -->
+
+            <div id="homeTab" class="tab-content active">
+
+                <!-- GROUP BALANCE -->
+
+                <div class="glass-card main-balance-card">
+
+                    <p data-i18n="groupBalance">Salio la kikundi kwenye M-Koba</p>
+
+                    <h1 id="groupBalance">TZS 0</h1>
+
+                    <small>THE LINK UP GROUP</small>
+
+                </div>
+
+                <!-- THREE BALANCES -->
+
+                <div class="balance-grid">
+
+                    <div class="glass-card balance-card">
+                        <p>Salio la Jamii</p>
+                        <h3 id="communityBalance">0</h3>
+                    </div>
+
+                    <div class="glass-card balance-card">
+                        <p>Salio la Hisa</p>
+                        <h3 id="sharesBalance">0</h3>
+                    </div>
+
+                    <div class="glass-card balance-card">
+                        <p>Mengineyo</p>
+                        <h3 id="otherBalance">0</h3>
+                    </div>
+
+                </div>
+
+                <!-- MONTHLY SUMMARY -->
+
+                <div class="glass-card section-card">
+
+                    <h3 data-i18n="monthlySummary">MUHTASARI WA FEDHA KWA MWEZI</h3>
+
+                    <div class="summary-grid">
+
+                        <div>
+                            <small>Ada za mwezi</small>
+                            <strong id="monthlyFeesTotal">0</strong>
+                        </div>
+
+                        <div>
+                            <small>Hisa zilizoingia</small>
+                            <strong id="monthlySharesIn">0</strong>
+                        </div>
+
+                        <div>
+                            <small>Hisa zilizotoka</small>
+                            <strong id="monthlySharesOut">0</strong>
+                        </div>
+
+                        <div>
+                            <small>Mapato</small>
+                            <strong id="monthlyIncome">0</strong>
+                        </div>
+
+                        <div>
+                            <small>Matumizi</small>
+                            <strong id="monthlyExpenses">0</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- MEMBERS STATISTICS -->
+
+                <div class="balance-grid">
+
+                    <div class="glass-card balance-card">
+                        <p data-i18n="activeMembers">Active Members</p>
+                        <h3 id="activeMembers">0</h3>
+                    </div>
+
+                    <div class="glass-card balance-card">
+                        <p data-i18n="pendingMembers">Pending Members</p>
+                        <h3 id="pendingMembers">0</h3>
+                    </div>
+
+                </div>
+
+                <!-- RECENT TRANSACTIONS -->
+
+                <div class="glass-card section-card">
+
+                    <div class="section-heading">
+                        <h3 data-i18n="recentTransactions">Miamala ya hivi karibuni</h3>
+                        <button onclick="showTab('transactionsTab')" data-i18n="viewAll">
+                             View All
+                        </button>
+                    </div>
+
+                    <div id="recentTransactions"></div>
+
+                </div>
+
+                <!-- UPCOMING EVENTS -->
+
+                <div class="glass-card section-card">
+
+                    <div class="section-heading">
+                        <h3 data-i18n="upcomingEvents">Upcoming Events</h3>
+                        <button onclick="showTab('eventsTab')" data-i18n="viewAll">
+                             View All
+                        </button>
+                    </div>
+
+                    <div id="dashboardEvents"
+                        class="event-slider">
+                    </div>
+
+                </div>
+
+                <!-- DEBTORS -->
+
+                <div class="glass-card section-card">
+
+                    <h3 data-i18n="debtors">Wanachama wenye madeni</h3>
+
+                    <div id="dashboardDebtors"></div>
+
+                </div>
+
+                <!-- LEADERSHIP -->
+
+                <div class="glass-card section-card">
+
+                    <h3 data-i18n="leadership">UONGOZI WA KIKUNDI</h3>
+
+                    <div id="leadershipList"
+                        class="leadership-grid">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- EVENTS TAB -->
+
+            <div id="eventsTab" class="tab-content">
+
+                <div class="glass-card section-card">
+
+                    <h2 data-i18n="eventsMeetings">Events & Meetings</h2>
+
+                    <div class="filter-buttons">
+
+                     <button class="active"
+                         onclick="filterEvents('upcoming', this)"
+                         data-i18n="upcoming">
+                          Upcoming
+                     </button>
+
+                      <button onclick="filterEvents('past', this)"
+                         data-i18n="pastEvents">
+                         Past Events
+                      </button>
+
+                     <button onclick="filterEvents('all', this)"
+                         data-i18n="all">
+                          All
+                     </button>
+
+                    </div>
+
+                    <div id="eventsList"></div>
+
+                </div>
+
+            </div>
+
+            <!-- TRANSACTIONS TAB -->
+
+            <div id="transactionsTab" class="tab-content">
+
+                <div class="glass-card section-card">
+
+                    <h2 data-i18n="transactions">Transactions</h2>
+
+                 <button class="primary-btn"
+                     onclick="toggleMyTransactions()"
+                     id="myTransactionsButton"
+                     data-i18n="myTransactions">
+                      My Transactions
+                 </button>
+
+                    <div id="transactionsList"></div>
+
+                </div>
+
+            </div>
+
+            <!-- ATTENDANCE TAB -->
+
+            <div id="attendanceTab" class="tab-content">
+
+                <div class="glass-card section-card">
+
+                    <h2 data-i18n="attendanceRegister">Attendance Register</h2>>
+
+                    <div id="attendanceTable"></div>
+
+                </div>
+
+            </div>
+
+            <!-- PROFILE TAB -->
+
+            <div id="profileTab" class="tab-content">
+
+                <div class="glass-card section-card modern-profile-card">
+
+    <div class="profile-card-heading">
+        <span data-i18n="myProfile">My Profile</span>
+        <i class="fa-solid fa-user-pen"></i>
+    </div>
+
+    <div class="modern-profile-header">
+
+        <div class="profile-avatar" id="profileAvatar">
+            IJ
+        </div>
+
+        <div class="modern-profile-identity">
+
+            <h3 id="profileName">Member Name</h3>
+
+            <p id="profileMemberID"></p>
+
+            <div class="modern-profile-badges">
+
+                <span id="profileRole" class="profile-role-badge"></span>
+
+                <span id="profileStatus" class="profile-status-badge"></span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="modern-profile-debt">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span id="profileDebt"></span>
+    </div>
+
+    <div class="modern-contribution-card">
+
+        <div class="contribution-icon">
+            <i class="fa-solid fa-wallet"></i>
+        </div>
+
+        <div class="contribution-details">
+
+            <p data-i18n="totalContributed">
+                Total Contributed
+            </p>
+
+            <h3 id="totalContributed">TZS 0</h3>
+
+        </div>
+
+        <i class="fa-solid fa-chart-line contribution-decoration"></i>
+
+    </div>
+
+                  <button class="modern-edit-profile-btn"
+                   onclick="editProfile()">
+
+                 <i class="fa-solid fa-pen-to-square"></i>
+
+                  <span data-i18n="editProfile">Edit Profile</span>
+
+                  </button>
+
+            </div>
+
+                <div class="glass-card section-card">
+
+                    <div class="section-heading">
+                        <h3 data-i18n="members">Members</h3>
+                    </div>
+
+                    <input type="search"
+                    id="memberSearch"
+                    data-i18n-placeholder="searchMember"
+                    placeholder="Search member..."
+                    oninput="searchMembers(this.value)">
+
+                    <div id="membersList"></div>
+
+                </div>
+
+            </div>
+
+            <!-- MANAGE TAB -->
+
+            <div id="manageTab" class="tab-content">
+
+                <div class="glass-card section-card">
+
+                    <h2 data-i18n="managementCenter">Management Center</h2>
+
+                    
+                <div class="manage-grid">
+
+                   <button onclick="openManagement('transaction')">
+    <i class="fa-solid fa-money-bill"></i>
+    <span data-i18n="addTransaction">Add Transaction</span>
+</button>
+
+<button onclick="openManagement('member')">
+    <i class="fa-solid fa-user-plus"></i>
+    <span data-i18n="addMember">Add Member</span>
+</button>
+
+<button onclick="openManagement('editdelete')">
+    <i class="fa-solid fa-pen-to-square"></i>
+    <span data-i18n="editDelete">Edit / Delete</span>
+</button>
+
+<button onclick="openManagement('event')">
+    <i class="fa-solid fa-calendar-plus"></i>
+    <span data-i18n="addEvent">Add Event</span>
+</button>
+
+<button onclick="openManagement('leader')">
+    <i class="fa-solid fa-users-gear"></i>
+    <span data-i18n="manageLeaders">Manage Leaders</span>
+</button>
+
+<button onclick="openManagement('attendance')">
+    <i class="fa-solid fa-clipboard-check"></i>
+    <span data-i18n="recordAttendance">Record Attendance</span>
+</button>
+
+<button onclick="showPendingApplications()">
+    <i class="fa-solid fa-user-check"></i>
+    <span data-i18n="membershipApplications">Membership Applications</span>
+</button>
+
+                 </div>
+
+
+                </div>
+
+                <!-- MANAGEMENT FORMS -->
+
+                <div id="managementForms"></div>
+
+            </div>
+
+        </main>
+
+        <!-- FIXED BOTTOM NAVIGATION -->
+
+        <nav class="bottom-navigation glass-card">
+
+    <button class="nav-item"
+        onclick="showTab('eventsTab')">
+        <i class="fa-solid fa-calendar-days"></i>
+        <span data-i18n="events">Events</span>
+    </button>
+
+    <button class="nav-item"
+        onclick="showTab('attendanceTab')">
+        <i class="fa-solid fa-clipboard-check"></i>
+        <span data-i18n="attendance">Attendance</span>
+    </button>
+
+    <button class="nav-item active"
+        onclick="showTab('homeTab')">
+        <i class="fa-solid fa-house"></i>
+        <span data-i18n="home">Home</span>
+    </button>
+
+    <button class="nav-item"
+        onclick="showTab('transactionsTab')">
+        <i class="fa-solid fa-money-bill-transfer"></i>
+        <span data-i18n="transactions">Transactions</span>
+    </button>
+
+    <button class="nav-item"
+        onclick="showTab('profileTab')">
+        <i class="fa-solid fa-user"></i>
+        <span data-i18n="profile">Profile</span>
+    </button>
+
+</nav>
+
+    </section>
+
+    <!-- TOAST NOTIFICATIONS -->
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- MODAL -->
+
+    <div id="appModal" class="modal hidden">
+
+        <div class="modal-content glass-card">
+
+            <button class="modal-close"
+                onclick="closeModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div id="modalBody"></div>
+
+        </div>
+
+    </div>
+
+    <!-- FIREBASE SDK -->
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+
+
+<!-- FIREBASE CONFIGURATION -->
+
+<script>
+
+const firebaseConfig = {
+
+    apiKey: "AIzaSyCsqpDfzwuHd0_T_xkuwDrIP_9E5oMk45z0",
+
+    authDomain: "the-link-up-group.firebaseapp.com",
+
+    databaseURL: "https://the-link-up-group-default-rtdb.firebaseio.com",
+
+    projectId: "the-link-up-group",
+
+    storageBucket: "the-link-up-group.firebasestorage.app",
+
+    messagingSenderId: "264368749069",
+
+    appId: "1:264368749069:web:0ebda333c6a30787463344",
+
+    measurementId: "G-X8KGQ5FJTN"
+
+};
+
+
+// Initialize Firebase
+
+firebase.initializeApp(firebaseConfig);
+
+
+// Firebase Services
+
+const auth = firebase.auth();
+
+const db = firebase.firestore();
+
+const storage = firebase.storage();
+
+</script>
+
+
+<!-- APPLICATION JAVASCRIPT -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
